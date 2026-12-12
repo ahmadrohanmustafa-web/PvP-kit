@@ -25,7 +25,34 @@ Your goal is a real, buildable Minecraft Java Fabric optimization mod that impro
 - Measure before and after. Never invent FPS gains or promise 500+ FPS.
 - Optimize for the i5-6200U and Intel HD 520; do not assume modern GPU features.
 - Do not apply risky Windows, registry, BIOS, driver, launcher, or user-data tweaks.
-- Build and inspect a real JAR. Report exact tested versions and limitations.
+- Deliver the complete source project as a ZIP. The user will extract it and build the JAR locally with Gradle; do not make a JAR the required handoff. You may run a local Gradle build to validate the project when possible, but the primary deliverable must be the ZIP source project. Report exact tested versions and limitations.
+
+## REQUIRED USER HANDOFF: COMPLETE ZIP SOURCE PROJECT
+
+The user explicitly wants Claude to create a ZIP project and will personally build that project into a JAR. Follow this exact workflow:
+
+1. Finish the implementation in the repository.
+2. Ensure the project is a complete, self-contained Gradle/Fabric source project.
+3. Create one clearly named ZIP of the project (for example, `Minecraft-Optimization-Mod-Source.zip`).
+4. Inspect the ZIP listing and confirm that required files are present and paths are correctly rooted in one project folder.
+5. Provide the ZIP artifact or a working repository release/download link, plus a short inventory of its contents.
+6. Give the user simple Windows instructions to extract the ZIP, open the extracted project folder in a terminal, and run the included Gradle wrapper: `.\gradlew.bat build` (PowerShell/CMD). The exact command must match the wrapper and build scripts actually included.
+7. Explain that the built mod JAR will normally appear under `build\libs\`; tell the user to copy the correct mod JAR into the Minecraft `.minecraft\mods` folder after checking the filename and version.
+
+ZIP contents must include, when applicable:
+- Complete `src/main/java` source tree and `src/main/resources` assets/metadata.
+- `fabric.mod.json`, mixin configuration, access wideners, and other required mod resources.
+- `build.gradle` or `build.gradle.kts`, `settings.gradle`, and `gradle.properties`.
+- `gradlew`, `gradlew.bat`, and the complete `gradle/wrapper/` files.
+- Tests, documentation, license/notice files, and any required non-secret configuration.
+- A README with prerequisites, exact Windows build steps, expected output path, Minecraft/Fabric version compatibility, and troubleshooting.
+
+Do not include:
+- A prebuilt JAR as the required deliverable; the user wants to build it.
+- `.gradle/`, build caches, IDE metadata, temporary logs, unrelated PvP-kit files, local absolute paths, user worlds, credentials, API keys, or secrets.
+- Missing or placeholder source files, empty folders pretending to be implementations, or instructions to rename a ZIP to JAR.
+
+Important terminology: the user is not manually converting an archive by renaming its extension. Gradle compiles the extracted source project and packages the mod into a JAR. If Gradle cannot be run in Claude's environment, state that clearly; still provide the complete ZIP and exact local build steps. Never claim the user's local build succeeded before they run it.
 
 ## KNOWN PERFORMANCE CONTEXT
 
@@ -1040,7 +1067,7 @@ List changed files, exact implementation, API/version verification, correctness 
 
 ## Scope and detailed requirements
 
-**Final artifact and delivery.** Build the actual distributable Fabric JAR, inspect metadata and contents, verify size and path, and confirm it corresponds to current source. Report the exact artifact. Do not present an empty or development-only JAR as release-ready.
+**Final artifact and delivery.** Create a complete, clean ZIP containing the entire buildable Fabric mod source project. The user—not Claude—will extract the ZIP and run Gradle to produce the JAR. The ZIP must include all required source files, resources, Fabric metadata, Gradle build files, Gradle wrapper scripts, wrapper configuration/JAR, tests, and README/build instructions. Exclude `.gradle/`, build caches, IDE caches, temporary files, secrets, local machine paths, Minecraft worlds, and unrelated repository content. Do not deliver only loose Java files, a patch, or an incomplete archive. Claude may build locally to validate the project, but the required handoff is the ZIP, not a JAR.
 
 ## Engineering constraints
 
@@ -1116,7 +1143,7 @@ List changed files, exact implementation, API/version verification, correctness 
 
 ## Scope and detailed requirements
 
-**Release verification and handoff.** Review the full diff, remove accidental temporary files, verify metadata and README, ensure no secrets or unrelated files were added, and confirm JAR matches the source commit. Report exact commands, results, limitations, and installation instructions.
+**Release verification and handoff.** Review the full diff, remove accidental temporary files, verify metadata and README, ensure no secrets or unrelated files were added, and confirm the ZIP contains the complete source for the current commit. Verify the archive can be extracted and that its Gradle wrapper/build instructions are present. If the environment permits, run the wrapper build as a validation step, but the user will build the JAR on their own PC after extracting the ZIP. Report exact commands, results, limitations, and installation instructions.
 
 ## Engineering constraints
 
@@ -1146,7 +1173,7 @@ List changed files, exact implementation, API/version verification, correctness 
 - [ ] No Sodium/OptiFine dependency or unwanted optimization UI.
 - [ ] No automatic graphics-quality reduction or hidden gameplay change.
 - [ ] Automated tests pass; manual/visual checks completed or marked pending.
-- [ ] Clean build succeeds and the real JAR is inspected.
+- [ ] Complete source project ZIP is created and its contents are inspected; Gradle build is validated where possible. The user will build the JAR locally.
 - [ ] README, supported versions, installation, benchmark method, and known limitations are accurate.
 
 ## Required final report
@@ -1158,11 +1185,11 @@ List changed files, exact implementation, API/version verification, correctness 
 5. Exact Minecraft, Fabric Loader, Fabric API, Java, Gradle, and Loom versions.
 6. Exact build/test commands and results.
 7. Before/after benchmark table with hardware, world, settings, and methodology.
-8. Actual JAR filename, size, and output path.
+8. ZIP filename, size, and download/repository path; list its important contents. Explain how the user extracts it and builds the JAR locally.
 9. In-game tests performed and tests not possible.
 10. Known issues and remaining bottlenecks.
 11. Installation instructions.
 
-A successful compile does not prove performance improvement. A high average FPS does not prove smooth frame pacing. If the game was not launched, say so. If the target laptop was not available, say so. If a measured change is within noise, call it inconclusive. Never fabricate FPS, profiler output, screenshots, or test results. Preserve the user's worlds and settings.
+The required handoff is a complete source-project ZIP. Do not tell the user to rename `.zip` to `.jar`: a ZIP is not a mod JAR. After extracting the project, the user builds the JAR with the included Gradle wrapper (normally `.gradlew.bat build` in Windows PowerShell or CMD); the resulting mod JAR is normally in `build\libs\`. Explain the exact command and output path for this project's actual Gradle configuration. A successful compile does not prove performance improvement. A high average FPS does not prove smooth frame pacing. If the game was not launched, say so. If the target laptop was not available, say so. If a measured change is within noise, call it inconclusive. Never fabricate FPS, profiler output, screenshots, or test results. Preserve the user's worlds and settings.
 
 # END OF MASTER PROMPT
